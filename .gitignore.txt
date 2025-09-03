@@ -1,0 +1,17 @@
+# Ignore environment variables
+.env
+
+# Ignore Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Ignore Chroma database
+chroma_db/
+
+# Ignore Streamlit logs
+.streamlit/
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
