@@ -1,0 +1,9 @@
+streamlit
+python-dotenv
+youtube-transcript-api
+langchain
+langchain-openai
+langgraph
+chromadb
+langdetect
+deep-translator
