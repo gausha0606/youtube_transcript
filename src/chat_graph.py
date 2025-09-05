@@ -8,7 +8,6 @@ from .vector_store import retrieve_relevant_chunks
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 
-
 class State (TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
     context_chunks: list[str]
