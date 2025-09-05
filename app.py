@@ -1,11 +1,22 @@
 import streamlit as st
-from src.chat_graph import HumanMessage,graph, memory
-from src.transcript_utils import extract_video_id,youTubeTranscript,clean_data,text_splitter
-from src.vector_store import build_vector_store
+#from src.chat_graph import HumanMessage,graph, memory
+#from src.transcript_utils import extract_video_id,youTubeTranscript,clean_data,text_splitter
+#from src.vector_store import build_vector_store
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
+# Get API key - use Streamlit secrets if available, else fall back to .env
+OPENAI_API_KEY = st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY"))
+
+if not OPENAI_API_KEY:
+    st.error("❌ No OpenAI API Key found. Please set it in .env (local) or Streamlit Secrets (cloud).")
+else:
+    os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+from src.chat_graph import HumanMessage,graph, memory
+from src.transcript_utils import extract_video_id,youTubeTranscript,clean_data,text_splitter
+from src.vector_store import build_vector_store
 st.set_page_config(page_title="🎬 Youtube Video chat",layout="centered")
 st.title("🎬 YouTube Video Chatbot with LangGraph + Chroma")
 video_url= st.text_input("Enter YouTube Video URL:", value="Please enter the video URL")

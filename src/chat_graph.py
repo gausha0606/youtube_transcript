@@ -7,7 +7,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from .vector_store import retrieve_relevant_chunks
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
-load_dotenv()
+
 
 class State (TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]

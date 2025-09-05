@@ -1,10 +1,9 @@
 from langchain_openai import OpenAIEmbeddings
-import re
+#import re
+#import os
 from langchain_community.vectorstores import Chroma
 from langchain.docstore.document import Document
 import streamlit as st
-from dotenv import load_dotenv
-load_dotenv()
 
 
 embeddings = OpenAIEmbeddings()

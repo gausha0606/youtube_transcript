@@ -15,3 +15,5 @@ chroma_db/
 # Ignore OS-specific files
 .DS_Store
 Thumbs.db
+
+.streamlit/secrets
